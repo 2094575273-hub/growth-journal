@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  
+  <!-- iOS PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="成长手账">
+  <meta name="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+  <meta name="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  
+  <!-- Android PWA -->
+  <meta name="theme-color" content="#FF6B9D">
+  
+  <!-- Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <title>成长手账 - 记录每一天的美好</title>
+</head>
+<body>
+  <!-- App Container -->
+  <div id="app">
+    
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="app-title">🌸 成长手账</h1>
+        <span class="today-date" id="todayDate"></span>
+      </div>
+    </header>
+    
+    <!-- Main Content Area -->
+    <main class="app-main" id="mainContent">
+      
+      <!-- Home Tab -->
+      <section class="tab-content active" data-tab="home">
+        <div class="welcome-card">
+          <div class="welcome-emoji">🌱</div>
+          <h2>你好，欢迎回来！</h2>
+          <p id="greetingText">今天也要元气满满哦～</p>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📖</div>
+            <div class="stat-value" id="diaryCount">0</div>
+            <div class="stat-label">篇日记</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-value" id="todayHabitCount">0</div>
+            <div class="stat-label">今日打卡</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-value" id="growthCount">0</div>
+            <div class="stat-label">成长记录</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-value" id="streakDays">0</div>
+            <div class="stat-label">连续天数</div>
+          </div>
+        </div>
+        
+        <!-- Today's Habits Preview -->
+        <div class="section-card">
+          <div class="section-header">
+            <h3>🎯 今日习惯</h3>
+            <button class="btn-text" onclick="switchTab('habits')">查看全部</button>
+          </div>
+          <div class="habit-preview" id="habitPreview"></div>
+        </div>
+        
+        <!-- Recent Diary -->
+        <div class="section-card">
+          <div class="section-header">
+            <h3>📝 最近日记</h3>
+            <button class="btn-text" onclick="switchTab('diary')">写新日记</button>
+          </div>
+          <div class="diary-preview" id="diaryPreview"></div>
+        </div>
+      </section>
+      
+      <!-- Diary Tab -->
+      <section class="tab-content" data-tab="diary">
+        <div class="diary-header">
+          <button class="btn-primary" onclick="openDiaryEditor()">+ 写新日记</button>
+        </div>
+        <div class="diary-list" id="diaryList"></div>
+      </section>
+      
+      <!-- Habits Tab -->
+      <section class="tab-content" data-tab="habits">
+        <div class="habits-header">
+          <button class="btn-primary" onclick="openHabitEditor()">+ 新增习惯</button>
+        </div>
+        
+        <!-- Week View -->
+        <div class="week-view" id="weekView"></div>
+        
+        <!-- Habit List -->
+        <div class="habit-list" id="habitList"></div>
+      </section>
+      
+      <!-- Growth Tab -->
+      <section class="tab-content" data-tab="growth">
+        <div class="growth-header">
+          <button class="btn-primary" onclick="openGrowthEditor()">+ 添加记录</button>
+        </div>
+        
+        <!-- Growth Timeline -->
+        <div class="growth-timeline" id="growthTimeline"></div>
+      </section>
+      
+      <!-- Settings Tab -->
+      <section class="tab-content" data-tab="settings">
+        <div class="settings-list">
+          <div class="settings-item" onclick="exportData()">
+            <span class="settings-icon">📤</span>
+            <span class="settings-label">导出数据</span>
+            <span class="settings-arrow">›</span>
+          </div>
+          <div class="settings-item" onclick="document.getElementById('importFile').click()">
+            <span class="settings-icon">📥</span>
+            <span class="settings-label">导入数据</span>
+            <span class="settings-arrow">›</span>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+          </div>
+          <div class="settings-item" onclick="showAbout()">
+            <span class="settings-icon">ℹ️</span>
+            <span class="settings-label">关于</span>
+            <span class="settings-arrow">›</span>
+          </div>
+          <div class="settings-item danger" onclick="clearAllData()">
+            <span class="settings-icon">🗑️</span>
+            <span class="settings-label">清除所有数据</span>
+            <span class="settings-arrow">›</span>
+          </div>
+        </div>
+        
+        <div class="install-guide" id="installGuide">
+          <h3>📱 添加到主屏幕</h3>
+          <div class="guide-steps">
+            <p><strong>iPhone 用户：</strong></p>
+            <ol>
+              <li>点击浏览器底部的分享按钮 <span class="icon-box">⧉</span></li>
+              <li>向下滑动，选择「添加到主屏幕」</li>
+              <li>点击右上角「添加」</li>
+              <li>在桌面找到「成长手账」图标，点击即可打开！</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+    
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">首页</span>
+      </button>
+      <button class="nav-item" data-tab="diary" onclick="switchTab('diary')">
+        <span class="nav-icon">📝</span>
+        <span class="nav-label">日记</span>
+      </button>
+      <button class="nav-item" data-tab="habits" onclick="switchTab('habits')">
+        <span class="nav-icon">✅</span>
+        <span class="nav-label">习惯</span>
+      </button>
+      <button class="nav-item" data-tab="growth" onclick="switchTab('growth')">
+        <span class="nav-icon">🌱</span>
+        <span class="nav-label">成长</span>
+      </button>
+      <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">设置</span>
+      </button>
+    </nav>
+    
+    <!-- Modal Container -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+      <div class="modal-content" id="modalContent">
+        <!-- Modal content injected dynamically -->
+      </div>
+    </div>
+    
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+  
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/diary.js"></script>
+  <script src="js/habits.js"></script>
+  <script src="js/growth.js"></script>
+  
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('sw.js').then(function(registration) {
+          console.log('ServiceWorker registration successful');
+        }).catch(function(err) {
+          console.log('ServiceWorker registration failed: ', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
