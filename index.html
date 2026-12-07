@@ -205,14 +205,20 @@
   <script src="/growth-journal/js/habits.js"></script>
   <script src="/growth-journal/js/growth.js"></script>
   
-  <!-- Service Worker Registration -->
+  <!-- Service Worker v999 - 全新文件名绕过旧缓存 -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/growth-journal/sw.js').then(function(registration) {
-          console.log('ServiceWorker registration successful');
+        // 先卸载所有旧 SW
+        navigator.serviceWorker.getRegistrations().then(function(regs) {
+          console.log('找到 ' + regs.length + ' 个旧 SW，全部卸载');
+          regs.forEach(function(r) { r.unregister(); });
+        });
+        // 注册全新文件名的 SW
+        navigator.serviceWorker.register('/growth-journal/app-sw.js').then(function(registration) {
+          console.log('新 ServiceWorker 注册成功');
         }).catch(function(err) {
-          console.log('ServiceWorker registration failed: ', err);
+          console.log('ServiceWorker 注册失败: ', err);
         });
       });
     }
