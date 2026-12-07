@@ -3,8 +3,8 @@
  * 提供离线缓存能力
  */
 
-const CACHE_NAME = 'growth-journal-v1';
-const STATIC_CACHE = 'static-v1';
+const CACHE_NAME = 'growth-journal-v2';
+const STATIC_CACHE = 'static-v2';
 
 // 需要缓存的静态资源
 const STATIC_ASSETS = [
@@ -17,15 +17,15 @@ const STATIC_ASSETS = [
   './js/habits.js',
   './js/growth.js',
   './manifest.json',
-  './icons/icon-72.png',
-  './icons/icon-96.png',
-  './icons/icon-128.png',
-  './icons/icon-144.png',
-  './icons/icon-152.png',
-  './icons/icon-180.png',
-  './icons/icon-192.png',
-  './icons/icon-384.png',
-  './icons/icon-512.png'
+  './icons/icon-72-v2.png',
+  './icons/icon-96-v2.png',
+  './icons/icon-128-v2.png',
+  './icons/icon-144-v2.png',
+  './icons/icon-152-v2.png',
+  './icons/icon-180-v2.png',
+  './icons/icon-192-v2.png',
+  './icons/icon-384-v2.png',
+  './icons/icon-512-v2.png'
 ];
 
 // 安装事件 - 预缓存静态资源
