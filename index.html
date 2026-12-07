@@ -4,26 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   
-  <!-- iOS PWA Meta Tags (v99 全新文件名 + 缓存清除时间戳) -->
+  <!-- iOS PWA Meta Tags - Apple 官方推荐写法 -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="成长手账">
-  <meta name="apple-touch-icon" href="home-192.png?v=99">
-  <meta name="apple-touch-icon" sizes="152x152" href="home-152.png?v=99">
-  <meta name="apple-touch-icon" sizes="180x180" href="home-180.png?v=99">
-  <meta name="apple-touch-icon-precomposed" href="home-180.png?v=99">
+  <meta name="apple-mobile-web-app-title" content="🌸成长手账">
+  
+  <!-- 按 Apple 官方推荐：link 标签 + apple-touch-icon 文件名（根目录自动搜索） -->
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180x180.png?v=100">
+  <link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152x152.png?v=100">
+  <!-- 兜底：iOS 会自动找根目录 apple-touch-icon.png -->
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=100">
   
   <!-- Android PWA -->
   <meta name="theme-color" content="#FF6B9D">
   
   <!-- Manifest + favicon -->
-  <link rel="manifest" href="manifest.json?v=99">
-  <link rel="icon" type="image/png" href="favicon.png?v=99">
+  <link rel="manifest" href="manifest.json?v=100">
+  <link rel="icon" type="image/png" href="apple-touch-icon.png?v=100">
   
   <!-- Styles -->
   <link rel="stylesheet" href="/growth-journal/css/style.css">
   
-  <title>成长手账 - 记录每一天的美好</title>
+  <title>🌸成长手账</title>
 </head>
 <body>
   <!-- App Container -->
