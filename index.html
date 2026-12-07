@@ -126,7 +126,38 @@
       
       <!-- Settings Tab -->
       <section class="tab-content" data-tab="settings">
-        <div class="settings-list">
+        
+        <!-- 消息提醒卡片 -->
+        <div class="section-card" style="margin-bottom:16px;">
+          <div class="section-header">
+            <h3>🔔 消息提醒</h3>
+            <span id="notifyStatus" style="font-size:11px;padding:2px 8px;border-radius:10px;background:#eee;color:#666;">未开启</span>
+          </div>
+          <p style="font-size:13px;color:#888;margin:8px 0 12px;">每天定时提醒你写日记、打卡～</p>
+          <div id="notifyPermissionArea">
+            <button class="btn-primary" style="width:100%;" onclick="requestNotifyPermission()">🔔 开启消息提醒</button>
+          </div>
+          <div id="notifyConfigArea" style="display:none;">
+            <div class="form-row">
+              <label>每天提醒时间</label>
+              <input type="time" id="notifyTime" value="20:00" style="width:100%;padding:10px;border-radius:8px;border:1px solid #eee;">
+            </div>
+            <div class="form-row">
+              <label>提醒标题</label>
+              <input type="text" id="notifyTitle" value="🌸 该写日记啦～" maxlength="20" style="width:100%;padding:10px;border-radius:8px;border:1px solid #eee;">
+            </div>
+            <div class="form-row">
+              <label>提醒内容</label>
+              <input type="text" id="notifyBody" value="今天发生了什么有趣的事？记录下来吧！" maxlength="40" style="width:100%;padding:10px;border-radius:8px;border:1px solid #eee;">
+            </div>
+            <button class="btn-primary" style="width:100%;" onclick="saveNotifySettings()">💾 保存设置</button>
+            <button style="width:100%;margin-top:8px;padding:10px;border-radius:8px;border:1px solid #eee;background:#fafafa;" onclick="testNotify()">🔔 测试一下提醒</button>
+          </div>
+        </div>
+        
+        <!-- 数据管理 -->
+        <div class="section-card" style="margin-bottom:16px;">
+          <h3 style="margin-bottom:8px;">📦 数据管理</h3>
           <div class="settings-item" onclick="exportData()">
             <span class="settings-icon">📤</span>
             <span class="settings-label">导出数据</span>
@@ -138,6 +169,11 @@
             <span class="settings-arrow">›</span>
             <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
           </div>
+        </div>
+        
+        <!-- 其他 -->
+        <div class="section-card">
+          <h3 style="margin-bottom:8px;">⚙️ 其他</h3>
           <div class="settings-item" onclick="showAbout()">
             <span class="settings-icon">ℹ️</span>
             <span class="settings-label">关于</span>
@@ -149,6 +185,7 @@
             <span class="settings-arrow">›</span>
           </div>
         </div>
+        
         
         <div class="install-guide" id="installGuide">
           <h3>📱 添加到主屏幕</h3>
@@ -202,6 +239,7 @@
   
   <!-- Scripts -->
   <script src="/growth-journal/js/storage.js"></script>
+  <script src="/growth-journal/js/notifications.js"></script>
   <script src="/growth-journal/js/app.js"></script>
   <script src="/growth-journal/js/diary.js"></script>
   <script src="/growth-journal/js/habits.js"></script>
